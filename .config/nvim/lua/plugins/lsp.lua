@@ -13,7 +13,8 @@ return {
 				"typescript-language-server",
 				"css-lsp",
 				"pyright",
-				"omnisharp",
+				--"omnisharp",
+				"roslyn_ls",
 				"csharpier",
 			})
 			opts.automatic_installation = {
@@ -98,46 +99,46 @@ return {
 				ruff_lsp = {
 					mason = false,
 				},
-				omnisharp = {
-					--cmd = {
-					--	"omnisharp",
-					--	"-z",
-					--	"DotNet:enablePackageRestore=false",
-					--	"--encoding",
-					--	"utf-8",
-					--	"--languageserver",
-					--	"-v",
-					--	"-s",
-					--	vim.loop.cwd(),
-					--},
-					root_dir = function(bufnr, on_dir)
-						on_dir(vim.loop.cwd())
-					end,
-					settings = {
-						RoslynExtensionsOptions = {
-							EnableImportCompletion = true,
-							EnableDecompilationSupport = true,
-						},
-					},
-					keys = {
-						{
-							"gD",
-							function()
-								require("omnisharp_extended").telescope_lsp_definitions({ jump_type = "split", reuse_win = true })
-							end,
-							desc = "Goto Definition",
-							has = "definition",
-						},
-						{
-							"gd",
-							function()
-								require("omnisharp_extended").telescope_lsp_definitions({ jump_type = "never", reuse_win = false })
-							end,
-							desc = "Goto Definition",
-							has = "definition",
-						},
-					},
-				},
+				--omnisharp = {
+				--	--cmd = {
+				--	--	"omnisharp",
+				--	--	"-z",
+				--	--	"DotNet:enablePackageRestore=false",
+				--	--	"--encoding",
+				--	--	"utf-8",
+				--	--	"--languageserver",
+				--	--	"-v",
+				--	--	"-s",
+				--	--	vim.loop.cwd(),
+				--	--},
+				--	root_dir = function(bufnr, on_dir)
+				--		on_dir(vim.loop.cwd())
+				--	end,
+				--	settings = {
+				--		RoslynExtensionsOptions = {
+				--			EnableImportCompletion = true,
+				--			EnableDecompilationSupport = true,
+				--		},
+				--	},
+				--	keys = {
+				--		{
+				--			"gD",
+				--			function()
+				--				require("omnisharp_extended").telescope_lsp_definitions({ jump_type = "split", reuse_win = true })
+				--			end,
+				--			desc = "Goto Definition",
+				--			has = "definition",
+				--		},
+				--		{
+				--			"gd",
+				--			function()
+				--				require("omnisharp_extended").telescope_lsp_definitions({ jump_type = "never", reuse_win = false })
+				--			end,
+				--			desc = "Goto Definition",
+				--			has = "definition",
+				--		},
+				--	},
+				--},
 				cssls = {},
 				tailwindcss = {
 					root_dir = function(...)
