@@ -13,7 +13,8 @@ return {
 				"typescript-language-server",
 				"css-lsp",
 				"pyright",
-				"omnisharp",
+				"roslyn-language-server",
+				--"omnisharp",
 				"csharpier",
 			})
 			opts.automatic_installation = {
@@ -99,6 +100,7 @@ return {
 					mason = false,
 				},
 				omnisharp = {
+					enabled = false,
 					--cmd = {
 					--	"omnisharp",
 					--	"-z",
